@@ -51,7 +51,7 @@ class Solution:
             if i > 0 and nums_sorted[i] == nums_sorted[i - 1]:
                 continue
 
-            # for every ith number we need to find sum of j and k which is equal to it
+            # for every ith number we need to find sum of j and k which makes sum of three zero
             j, k = i + 1, size - 1
             while j < k:
                 sum = nums_sorted[i] + nums_sorted[j] + nums_sorted[k]
