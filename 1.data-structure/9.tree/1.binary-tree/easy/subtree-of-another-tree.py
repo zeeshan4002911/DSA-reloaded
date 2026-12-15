@@ -65,6 +65,37 @@ class Solution:
         return res
 
 
+# Using hashed subtree to reduce comparison for each node of main tree
+class Solution_2:
+    def isSubtree(
+        self, root: BinaryTreeNode | None, subRoot: BinaryTreeNode | None
+    ) -> bool:
+        subRoot_hash = self.hash_tree(subRoot)
+        hash_str, res = self.post_order_traversal_hash(root, subRoot_hash)
+        return res
+
+    def post_order_traversal_hash(self, root, subRoot_hash):
+        if root is None:
+            return "null", False
+
+        l_hash, l_res = self.post_order_traversal_hash(root.left, subRoot_hash)
+        r_hash, r_res = self.post_order_traversal_hash(root.right, subRoot_hash)
+
+        node_hash = "#" + str(root.data) + l_hash + r_hash
+        local_res = True if node_hash == subRoot_hash else False
+
+        res = local_res or l_res or r_res
+        return (node_hash, res)
+
+    def hash_tree(self, node):
+        if node is None:
+            return "null"
+
+        l_hash = self.hash_tree(node.left)
+        r_hash = self.hash_tree(node.right)
+        return "#" + str(node.data) + l_hash + r_hash
+
+
 def main():
     arr1 = input("Enter tree 1 in form of level order list: ").strip().split()
     arr2 = input("Enter tree 2 in form of level order list: ").strip().split()
@@ -72,8 +103,8 @@ def main():
     root1 = bt.build_tree(arr1)
     root2 = bt.build_tree(arr2)
 
-    soln = Solution()
-    result = soln.is_sub_tree(root1, root2)
+    # result = Solution().is_sub_tree(root1, root2)
+    result = Solution_2().isSubtree(root1, root2)
     print(result)
 
 
