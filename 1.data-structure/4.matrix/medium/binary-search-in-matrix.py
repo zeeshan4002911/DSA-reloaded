@@ -39,13 +39,51 @@ class Solution:
             # Index mapping [row = index / total_col, col = index % total_col]
             row = mid // m
             col = mid % m
-            
+
             if target == mat[row][col]:
                 return True
             elif target < mat[row][col]:
                 high = mid - 1
             else:
                 low = mid + 1
+        return False
+
+
+class Solution:
+    def searchMatrix(self, matrix: list[list[int]], target: int) -> bool:
+        m = len(matrix)
+        n = len(matrix[0])
+        row = -1
+
+        # Binary search to find the row in which the target could be there
+        low, high = 0, m - 1
+        while low <= high:
+            mid = low + (high - low) // 2
+
+            if matrix[mid][0] <= target <= matrix[mid][n - 1]:
+                row = mid
+                break
+            elif target < matrix[mid][0]:
+                high = mid - 1
+            elif target > matrix[mid][n - 1]:
+                low = mid + 1
+
+        # In case of no row found - this means target is outside of matrix number ranges
+        if row == -1:
+            return False
+
+        # Binary Search to find the target on a specific possible row
+        low, high = 0, n - 1
+        while low <= high:
+            mid = low + (high - low) // 2
+
+            if target == matrix[row][mid]:
+                return True
+            elif target < matrix[row][mid]:
+                high = mid - 1
+            else:
+                low = mid + 1
+
         return False
 
 
